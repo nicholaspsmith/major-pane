@@ -17,7 +17,10 @@ final class WindowMover {
     private var running: [WindowKey: Glide] = [:]
     /// Windows macOS is returning from one of its own tiles, and where each
     /// goes once that settles (a later press while it settles replaces it).
-    private var untiling: [WindowKey: (to: CGRect, visible: CGRect)] = [:]
+    private var untiling: [WindowKey: (to: CGRect, tile: CGRect, visible: CGRect)] = [:]
+    /// Where Panes last left each window, so an arrow press reads a window
+    /// that couldn't fill its tile as that tile (`ArrowTiling.Placement`).
+    private var placed: [WindowKey: ArrowTiling.Placement] = [:]
     /// Seconds one position+size set took, per app, smoothed. Drives
     /// `AnimationPacing` so a slow app gets fewer steps instead of a stutter.
     private var setCost: [pid_t: TimeInterval] = [:]
@@ -62,7 +65,8 @@ final class WindowMover {
         case .leftHalf, .rightHalf, .topHalf, .bottomHalf:
             // Arrows combine like Windows 11's: ← then ↑ is the top-left quarter.
             let v = displays[di].visibleFrame
-            guard let target = ArrowTiling.frame(for: action, window: current, visible: v) else { return false }
+            guard let target = ArrowTiling.frame(for: action, window: current, visible: v,
+                                                 placed: placed[window.key]) else { return false }
             return move(window, from: current, to: target, visible: v)
         default:
             guard let target = FrameCalculator.frame(for: action, window: current, visible: displays[di].visibleFrame)
@@ -80,6 +84,7 @@ final class WindowMover {
         // Every move is logged with where it came from, so an unexpected one
         // can be traced: log show --predicate 'subsystem == "com.nicholaspsmith.Panes"'
         log.notice("move from \(caller, privacy: .public):\(line, privacy: .public) \(String(describing: current), privacy: .public) -> \(String(describing: target), privacy: .public)")
+        let tile = target
         var target = target
         // A window that cannot be resized keeps its size, placed against the
         // same edges the target hugs.
@@ -90,7 +95,7 @@ final class WindowMover {
         }
         guard target != current else { return true }
         history.record(current, for: window.key)
-        glide(window, from: current, to: target, visible: visible)
+        glide(window, from: current, to: target, tile: tile, visible: visible)
         return true
     }
 
@@ -108,6 +113,8 @@ final class WindowMover {
     private final class Glide {
         let window: AXWindow
         let animation: FrameAnimation
+        /// The frame asked for, before a fixed-size window's own size.
+        let tile: CGRect
         let visible: CGRect
         var timer: Timer?
         var link: CADisplayLink?
@@ -122,9 +129,10 @@ final class WindowMover {
             safety = nil
         }
         var restoreEnhancedUI: () -> Void = {}
-        init(window: AXWindow, animation: FrameAnimation, visible: CGRect) {
+        init(window: AXWindow, animation: FrameAnimation, tile: CGRect, visible: CGRect) {
             self.window = window
             self.animation = animation
+            self.tile = tile
             self.visible = visible
         }
     }
@@ -134,19 +142,20 @@ final class WindowMover {
     /// move out of it ends the tile by itself): macOS animates it back to its
     /// earlier size and would overwrite any frame set meanwhile, so the glide
     /// waits for that to settle.
-    private func glide(_ window: AXWindow, from: CGRect, to: CGRect, visible: CGRect) {
+    private func glide(_ window: AXWindow, from: CGRect, to: CGRect, tile: CGRect? = nil, visible: CGRect) {
         let key = window.key
+        let tile = tile ?? to
         if untiling[key] != nil {
-            untiling[key] = (to, visible)
+            untiling[key] = (to, tile, visible)
             return
         }
         guard running[key] == nil, TileRecord.canOutlive(moveFrom: from, to: to),
               NativeTile.untile(window) else {
-            startGlide(window, from: from, to: to, visible: visible)
+            startGlide(window, from: from, to: to, tile: tile, visible: visible)
             return
         }
         log.notice("untiled: macOS had the window in one of its tiles")
-        untiling[key] = (to, visible)
+        untiling[key] = (to, tile, visible)
         var settle = FrameSettle()
         let start = CACurrentMediaTime()
         let timer = Timer(timeInterval: FrameSettle.interval, repeats: true) { [weak self] t in
@@ -154,12 +163,12 @@ final class WindowMover {
             guard settle.isSettled(frame: frame, elapsed: CACurrentMediaTime() - start) else { return }
             t.invalidate()
             guard let self, let pending = self.untiling.removeValue(forKey: key) else { return }
-            self.startGlide(window, from: frame ?? from, to: pending.to, visible: pending.visible)
+            self.startGlide(window, from: frame ?? from, to: pending.to, tile: pending.tile, visible: pending.visible)
         }
         RunLoop.main.add(timer, forMode: .common)
     }
 
-    private func startGlide(_ window: AXWindow, from: CGRect, to: CGRect, visible: CGRect) {
+    private func startGlide(_ window: AXWindow, from: CGRect, to: CGRect, tile: CGRect, visible: CGRect) {
         let key = window.key
         running[key]?.stop()
         running[key]?.restoreEnhancedUI()
@@ -172,7 +181,7 @@ final class WindowMover {
         let frameInterval = 1 / max(refreshRate, 1)
         let step = AnimationPacing.stepInterval(setCost: setCost[window.pid], reduceMotion: reduceMotion,
                                                 refreshRate: refreshRate)
-        let g = Glide(window: window, animation: FrameAnimation(from: from, to: to), visible: visible)
+        let g = Glide(window: window, animation: FrameAnimation(from: from, to: to), tile: tile, visible: visible)
         g.restoreEnhancedUI = window.withEnhancedUIOff {}
 
         guard let step else {
@@ -255,10 +264,13 @@ final class WindowMover {
         w.setPosition(target.origin)
         w.setSize(target.size)
         measure(w.pid, (CACurrentMediaTime() - t0) / 2)
-        if let actual = w.frame,
-           let origin = FrameFitter.nudgedOrigin(target: target, actual: actual, visible: g.visible) {
-            w.setPosition(origin)
-            log.debug("nudged to \(origin.x, privacy: .public),\(origin.y, privacy: .public): wanted \(target.width, privacy: .public)x\(target.height, privacy: .public), got \(actual.width, privacy: .public)x\(actual.height, privacy: .public)")
+        if var actual = w.frame {
+            if let origin = FrameFitter.nudgedOrigin(target: target, actual: actual, visible: g.visible) {
+                w.setPosition(origin)
+                log.debug("nudged to \(origin.x, privacy: .public),\(origin.y, privacy: .public): wanted \(target.width, privacy: .public)x\(target.height, privacy: .public), got \(actual.width, privacy: .public)x\(actual.height, privacy: .public)")
+                actual.origin = origin
+            }
+            placed[w.key] = ArrowTiling.Placement(tile: g.tile, actual: actual)
         }
         g.restoreEnhancedUI()
         onMoved?()

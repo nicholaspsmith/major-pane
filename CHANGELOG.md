@@ -8,6 +8,10 @@ without one is refused (`[no release]` in the tip commit is the only exception).
 Versions follow [Semantic Versioning](https://semver.org/). The full rule:
 [StatusItemKit — Releases](https://github.com/nicholaspsmith/StatusItemKit#releases-every-push-is-one).
 
+## [1.15.1] - 2026-11-29
+
+- ⌥⌘← and ⌥⌘→ make a full-height half on the first press again. A window whose top edge sat against the top of the screen counted as already in the top half, so the first press made a top quarter and only a second press gave the half. Only a window Panes itself put in a tile (and that hasn't moved since) counts as that tile when it couldn't fill it.
+
 ## [1.15.0] - 2026-11-10
 
 - Updated StatusItemKit to 0.40.0

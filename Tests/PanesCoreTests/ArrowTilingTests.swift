@@ -61,9 +61,38 @@ final class ArrowTilingTests: XCTestCase {
         // bottom-left quarter of a 978-tall area, sits 548 tall against the bottom.
         let vis = CGRect(x: 0, y: 30, width: 2560, height: 978)
         let bl = CGRect(x: 0, y: 460, width: 1280, height: 548)
-        XCTAssertEqual(ArrowTiling.frame(for: .bottomHalf, window: bl, visible: vis),
+        let placed = ArrowTiling.Placement(tile: CGRect(x: 0, y: 519, width: 1280, height: 489), actual: bl)
+        XCTAssertEqual(ArrowTiling.frame(for: .bottomHalf, window: bl, visible: vis, placed: placed),
                        CGRect(x: 0, y: 519, width: 2560, height: 489))
-        XCTAssertEqual(ArrowTiling.frame(for: .leftHalf, window: bl, visible: vis),
+        XCTAssertEqual(ArrowTiling.frame(for: .leftHalf, window: bl, visible: vis, placed: placed),
                        CGRect(x: 0, y: 30, width: 1280, height: 978))
+    }
+
+    func testFreeWindowAgainstTheTopGetsFullHeightHalves() {
+        // Nick's bug: a free window whose top sits under the menu bar read
+        // as the top row, so ⌥⌘← made the top-left quarter.
+        let vis = CGRect(x: 0, y: 30, width: 2560, height: 1037)
+        let w = CGRect(x: 120, y: 30, width: 1016, height: 967)
+        XCTAssertEqual(ArrowTiling.frame(for: .leftHalf, window: w, visible: vis),
+                       CGRect(x: 0, y: 30, width: 1280, height: 1037))
+        let w2 = CGRect(x: 1191, y: 37, width: 1346, height: 900)
+        XCTAssertEqual(ArrowTiling.frame(for: .rightHalf, window: w2, visible: vis),
+                       CGRect(x: 1280, y: 30, width: 1280, height: 1037))
+    }
+
+    func testFreeWindowInTheTopLeftCornerIsNotAQuarter() {
+        let w = CGRect(x: 0, y: 30, width: 1500, height: 700)
+        XCTAssertEqual(press(.rightHalf, w), CGRect(x: 1280, y: 30, width: 1280, height: 960))
+        XCTAssertEqual(press(.bottomHalf, w), CGRect(x: 0, y: 510, width: 2560, height: 480))
+    }
+
+    func testPlacementIsIgnoredOnceTheWindowMoves() {
+        let vis = CGRect(x: 0, y: 30, width: 2560, height: 978)
+        let placed = ArrowTiling.Placement(tile: CGRect(x: 0, y: 519, width: 1280, height: 489),
+                                           actual: CGRect(x: 0, y: 460, width: 1280, height: 548))
+        // Dragged up to the top by hand: no longer the quarter Panes put it in.
+        let moved = CGRect(x: 0, y: 30, width: 1280, height: 548)
+        XCTAssertEqual(ArrowTiling.frame(for: .bottomHalf, window: moved, visible: vis, placed: placed),
+                       CGRect(x: 0, y: 519, width: 1280, height: 489))
     }
 }
