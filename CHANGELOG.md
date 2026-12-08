@@ -8,6 +8,10 @@ without one is refused (`[no release]` in the tip commit is the only exception).
 Versions follow [Semantic Versioning](https://semver.org/). The full rule:
 [StatusItemKit — Releases](https://github.com/nicholaspsmith/StatusItemKit#releases-every-push-is-one).
 
+## [1.15.2] - 2026-12-08
+
+- Fixed a crash when the hold grid closed. Panes made a new font for every cell number each time it drew the grid, and macOS could free the previous one on a background thread while the next was being laid out, which aborted the app. The two label fonts are now made once and kept.
+
 ## [1.15.1] - 2026-11-29
 
 - ⌥⌘← and ⌥⌘→ make a full-height half on the first press again. A window whose top edge sat against the top of the screen counted as already in the top half, so the first press made a top quarter and only a second press gave the half. Only a window Panes itself put in a tile (and that hasn't moved since) counts as that tile when it couldn't fill it.
