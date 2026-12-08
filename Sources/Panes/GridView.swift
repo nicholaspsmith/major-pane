@@ -187,6 +187,20 @@ class GridView: NSView {
         }
     }
 
+    /// The label fonts, made once and never released. A fresh font per cell
+    /// per draw let CoreText free the previous one on its shaping queue
+    /// while the next was being typeset on the main thread; on 2026-12-07
+    /// that race handed `size(withAttributes:)` a nil font and aborted the
+    /// app (NSInvalidArgumentException, "attempt to insert nil object").
+    private static var labelFonts: [CGFloat: NSFont] = [:]
+
+    private static func labelFont(ofSize size: CGFloat) -> NSFont {
+        if let font = labelFonts[size] { return font }
+        let font = NSFont.monospacedSystemFont(ofSize: size, weight: .semibold)
+        labelFonts[size] = font
+        return font
+    }
+
     /// The cell's hex number, centred, smaller on the 8×8 grid; white on
     /// accent-shaded cells. Only where the style numbers cells.
     private func drawLabel(for cell: GridCell, in r: NSRect, onAccent: Bool) {
@@ -194,7 +208,7 @@ class GridView: NSView {
         let fontSize = isFine ? sizes.fine : sizes.coarse
         let color: NSColor = onAccent ? .white : style.label
         let attrs: [NSAttributedString.Key: Any] = [
-            .font: NSFont.monospacedSystemFont(ofSize: fontSize, weight: .semibold),
+            .font: Self.labelFont(ofSize: fontSize),
             .foregroundColor: model.enabled ? color : color.withAlphaComponent(0.5),
         ]
         let size = (label as NSString).size(withAttributes: attrs)
