@@ -39,7 +39,7 @@ menu-bar shell) and [HotkeyKit](https://github.com/nicholaspsmith/HotkeyKit)
 
 **Version 1.16.0** · [Changelog](https://github.com/nicholaspsmith/major-pane-menubar/releases)
 
-<p align="center"><img src="docs/menu.png" width="320" alt="The Major Pane menu: the DELL U3818DW section open, with its Brightness, Contrast and Resolution sliders and a line saying Night Shift works on this display; Night Shift folded under its heading; the 8×8 layout grid, its left half lit for the front window; the folded Shortcuts row; then Preferences… and Quit Major Pane"></p>
+<p align="center"><img src="docs/menu.png" width="320" alt="The Major Pane menu: the DELL U3818DW section folded; Night Shift open, with Enabled, its Warmth slider, Schedule… and a line saying it turns on at 5:14 PM; the 8×8 layout grid, its right half lit for the front window; the folded Shortcuts row; then Preferences… and Quit Major Pane"></p>
 
 ## Requirements
 
