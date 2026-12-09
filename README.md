@@ -1,10 +1,13 @@
-# Panes
+# Major Pane
 
-<p align="center"><img src="docs/mascot.png" width="160" alt="Panes's app icon: Armonitor, a spotted yellow monitor lizard, wrapped round the top and right side of a bright blue monitor on the dark tile"></p>
+*Managing windows on a mac is a pane!*
 
-<p align="center"><img src="docs/menubar-icon.png" width="480" alt="The Screen Grid icon in the menu bar: an empty display, two windows side by side as halves, three windows tiled in quarters, two free windows overlapping, then greyed without Accessibility"></p>
+<p align="center"><img src="docs/mascot.png" width="160" alt="Major Pane's app icon: Major Pane at attention behind his pane, a quarter of it lit, on the dark tile"></p>
 
-A standalone macOS menu-bar app for your windows and your displays.
+<p align="center"><img src="docs/menubar-icon.png" width="480" alt="Major Pane in the menu bar: at attention with his pane unlit, a quarter lit, a half lit and all of it lit, at ease and greyed without Accessibility, then the Screen Grid icon"></p>
+
+A standalone macOS menu-bar app for your windows and your displays,
+commanded by **Major Pane**.
 
 - **Windows**: **global shortcuts** for halves, quarters, maximize, center,
   restore and next display; an **8×8 layout grid** in the menu, and a 4×4
@@ -15,12 +18,15 @@ A standalone macOS menu-bar app for your windows and your displays.
   from dimmer than macOS allows (Dim) to brighter than it allows (XDR), and
   Night Shift with a sunset-to-sunrise schedule.
 
-**Panes replaces Monitor Lizard.** From 1.0.0 it does everything Monitor
+**Major Pane was called Panes until 1.16.0.** Same app, same settings, same
+Accessibility grant (see [Coming from Panes](#coming-from-panes)).
+
+**It replaces Monitor Lizard.** From 1.0.0 it does everything Monitor
 Lizard did; whenever it starts it quits Monitor Lizard if it's running and
 turns off its Start at Login, and the first time it also brings its settings
 over (see
-[Coming from Monitor Lizard](#coming-from-monitor-lizard)). Its mascot is
-Monitor Lizard's too: **Armonitor**, the monitor lizard on the app icon.
+[Coming from Monitor Lizard](#coming-from-monitor-lizard)). Monitor Lizard's
+**Armonitor** came along as one of its menu-bar icons.
 
 Its shortcuts are taken by a `CGEventTap` before any app sees them, so an
 app that claims the same keys (iTerm2 and ⌥⌘M, say) cannot get in the way,
@@ -31,9 +37,9 @@ menu-bar shell) and [HotkeyKit](https://github.com/nicholaspsmith/HotkeyKit)
 (the global key-tap engine). Part of
 [Menumon](https://menumon.nicksmith.software).
 
-**Version 1.15.2** · [Changelog](https://github.com/nicholaspsmith/panes-menubar/releases)
+**Version 1.16.0** · [Changelog](https://github.com/nicholaspsmith/major-pane-menubar/releases)
 
-<p align="center"><img src="docs/menu.png" width="320" alt="The Panes menu: the DELL U3818DW section open, with its Brightness, Contrast and Resolution sliders and a line saying Night Shift works on this display; Night Shift folded under its heading; the 8×8 layout grid, its left half lit for the front window; the folded Shortcuts row; then Preferences… and Quit Panes"></p>
+<p align="center"><img src="docs/menu.png" width="320" alt="The Major Pane menu: the DELL U3818DW section open, with its Brightness, Contrast and Resolution sliders and a line saying Night Shift works on this display; Night Shift folded under its heading; the 8×8 layout grid, its left half lit for the front window; the folded Shortcuts row; then Preferences… and Quit Major Pane"></p>
 
 ## Requirements
 
@@ -42,7 +48,7 @@ menu-bar shell) and [HotkeyKit](https://github.com/nicholaspsmith/HotkeyKit)
   the brightness keys
 - **Location** (optional), only for a Night Shift schedule that follows
   sunset and sunrise; without it the main city of your time zone is used
-- **Notifications** (optional), only asked the first time Panes needs to tell
+- **Notifications** (optional), only asked the first time Major Pane needs to tell
   you a TV-mode fix needs the display reconnected
 - Sibling checkouts of `StatusItemKit` and `HotkeyKit` next to this repo (to build)
 
@@ -56,7 +62,7 @@ menu-bar shell) and [HotkeyKit](https://github.com/nicholaspsmith/HotkeyKit)
 | `⌥⌘;` / `⌥⌘'` | bottom-left / bottom-right quarter |
 | `⌥⌘M` | maximize (the visible frame: below the menu bar, beside the Dock) |
 | `⌥⌘C` | center at half the screen's width (at least 1000 pt), full height; press again for two thirds of the height, centred both ways (see below) |
-| `⌥⌘⌫` | restore: undo the last move Panes made to this window (again for the one before) |
+| `⌥⌘⌫` | restore: undo the last move Major Pane made to this window (again for the one before) |
 | `⌥⌘N` | move to the next display, keeping the window's relative frame |
 | hold `⌥⌘` | a 4×4 grid over the screen, numbered 1–10 in hex: click or drag across cells (see below) |
 | hold `⌥⌘⇧` | the hold-`⌥⌘` grid in half-cells, 8×8, numbered 1–40 in hex (the menu's grid is always 8×8) |
@@ -75,11 +81,11 @@ never narrower than 1000 pt (or the whole width, if the display is narrower
 than that), so the window still has room to work in. Press it again and the window is
 centred both ways at two thirds of the height: a box. Further presses
 alternate column, box, column. A window that isn't in the column (moved by
-hand, or by another Panes action) gets the column first.
+hand, or by another Major Pane action) gets the column first.
 
 ### Arrows combine
 
-The arrows work like Windows 11's Win + arrows: Panes reads which half or
+The arrows work like Windows 11's Win + arrows: Major Pane reads which half or
 quarter the window is in now, and each arrow moves one edge. `⌥⌘←` then `⌥⌘↑`
 is the top-left quarter; from there `⌥⌘→` is top-right and `⌥⌘↓`
 bottom-right. A window that isn't in a half or quarter gets a half: `⌥⌘←`
@@ -100,7 +106,7 @@ were in keeps focus throughout.
 
 - Let go of `⌥` or `⌘` and it fades out (a drag in progress is dropped).
 - Press any key while it is up, a shortcut included, and it
-  goes at once; the key does what it always does. Panes never takes `Esc`,
+  goes at once; the key does what it always does. Major Pane never takes `Esc`,
   so `⌥⌘Esc` is still Force Quit.
 - A quick `⌥⌘` shortcut never brings it up: any key
   during the hold cancels it until `⌥⌘` is let go.
@@ -155,12 +161,12 @@ under its heading, the chevron pointing down while folded and up while open.
   its shortcut; click it again to fold them away. Clicking an action applies
   it to the window that was in front when the menu opened. Greyed when they
   do not apply (Restore lights up once an action has moved the window).
-- **⚠ Grant Accessibility…**: shown only until Panes is trusted.
+- **⚠ Grant Accessibility…**: shown only until Major Pane is trusted.
 - **No window to arrange**: shown, greyed, when no movable window is in front.
 - **⚠ macOS Edge Tiling Is On…**: shown when Edge Snapping is on and so is
   macOS's own tiling (`com.apple.WindowManager` `EnableTilingByEdgeDrag` /
   `EnableTopTilingByEdgeDrag`; unset means on). Opens Desktop & Dock.
-- **Preferences…** (⌘,): every setting, in the **Panes Preferences**
+- **Preferences…** (⌘,): every setting, in the **Major Pane Preferences**
   window (as in Mac Daddy and the other Menumon apps; Esc or ⌘W closes it):
   - **General**: Start at Login; **Edge Snapping** (on by default);
     **Brightness Keys** (on by default, see [below](#brightness-keys));
@@ -168,7 +174,7 @@ under its heading, the chevron pointing down while folded and up while open.
     [The icon](#the-icon)); **Grid on Hold ⌥⌘** (on by default) and how
     long to hold (see [below](#grid-on-hold-)); then the version.
   - **Shortcuts**: rebind each action.
-- **Quit Panes** (⌘Q).
+- **Quit Major Pane** (⌘Q).
 
 ### Edge snapping
 
@@ -197,7 +203,7 @@ A window you tiled with macOS's own tiling (the green button's menu, Window ▸
 Fill or Move & Resize) stays in macOS's tile while it is moved around inside
 that tile, and macOS puts it back there whenever Mission Control closes or a
 display wakes. So before moving one to somewhere inside its tile (Fill to a
-half, a half to its quarter), Panes runs the app's Window ▸ Move & Resize ▸
+half, a half to its quarter), Major Pane runs the app's Window ▸ Move & Resize ▸
 Return to Previous Size, waits the 0.4 s macOS takes to animate that, and
 then glides. A move out of the tile glides straight away: macOS forgets the
 tile by itself once the window leaves it.
@@ -206,7 +212,7 @@ tile by itself once the window leaves it.
 
 The menu opens with one section per display, headed by its name, then
 Night Shift for the whole Mac. Each section starts folded under its
-heading; click the heading to open it, and Panes remembers which you
+heading; click the heading to open it, and Major Pane remembers which you
 opened (per display):
 
 | Row | What it does |
@@ -217,10 +223,10 @@ opened (per display):
 | **Brightness** (built-in screen) | One slider for the whole range. The bottom fifth is **Dim**, past the lowest brightness macOS offers. The middle is macOS's own range. On a built-in XDR panel the top fifth brightens past full and the readout says "XDR +50%": see [XDR brightness](#xdr-brightness). The brightness keys walk the same ladder. |
 | **✓ / ⏳ / ✗ line** | Whether Night Shift works on that display. See [Night Shift on a monitor macOS thinks is a TV](#night-shift-on-a-monitor-macos-thinks-is-a-tv). |
 
-Sliders apply live as you drag. Displays are never polled, and Panes stores
+Sliders apply live as you drag. Displays are never polled, and Major Pane stores
 no display settings (only the Night Shift schedule): the monitor keeps its
 own brightness and macOS keeps the rest. Dim and XDR brightness are off
-every time Panes starts.
+every time Major Pane starts.
 
 Quit BetterDisplay, MonitorControl or any other DDC tool: two apps talking
 to one monitor at once interfere with each other.
@@ -228,7 +234,7 @@ to one monitor at once interfere with each other.
 ### Brightness keys
 
 macOS only lets the brightness keys dim the built-in panel. With
-**Preferences… ▸ Brightness Keys** on (the default), Panes catches the plain
+**Preferences… ▸ Brightness Keys** on (the default), Major Pane catches the plain
 brightness keys:
 
 - **Main display is an external monitor it can drive**: it steps that
@@ -245,7 +251,7 @@ brightness keys:
 
 Holding a key repeats. `Ctrl` + brightness is never touched, so
 [KeyLight](https://github.com/nicholaspsmith/keylight-menubar) keeps it for the
-keyboard backlight. Panes listens for the media-key event an Apple keyboard
+keyboard backlight. Major Pane listens for the media-key event an Apple keyboard
 sends, which is also what KeyLight posts for F1/F2 on a third-party keyboard,
 so both kinds of keyboard work without the apps knowing about each other. The
 keys use the same Accessibility grant as the window shortcuts.
@@ -264,7 +270,7 @@ from off returns to the deepest dim step.
 The overlay covers everything, menus and the menu bar included. It takes no
 clicks, follows you into every Space and full-screen app, and is left out of
 screenshots and recordings; the pointer stays at full brightness. It goes when
-Panes quits and is off every time Panes starts. Raising the brightness
+Major Pane quits and is off every time Major Pane starts. Raising the brightness
 another way (Control Center, auto-brightness) cancels it. Dim and XDR never
 apply at once.
 
@@ -278,7 +284,7 @@ turns it off. It works on M5
 Macs, where Monitor Lizard's version could not (macOS 27 ignores the
 brightness table it wrote on an M5 Pro/Max panel, Apple FB22273730).
 
-Panes lays a full-screen, click-through EDR layer over the panel, as
+Major Pane lays a full-screen, click-through EDR layer over the panel, as
 BrightIntosh does: the layer puts the panel into HDR mode, and the window
 server multiplies everything beneath it into the headroom the panel grants.
 The headroom ramps up over about two seconds and moves with brightness, and
@@ -294,7 +300,7 @@ The overlay is closed before sleep, when the displays sleep, on quit and
 whenever the display setup changes (lid closed, monitor plugged in), and
 comes back only once things settle. Being a window, it goes with the app, so
 even a crash cannot leave a boost behind. It is never applied to external
-displays and is off every time Panes starts.
+displays and is off every time Major Pane starts.
 
 On battery, the slider stops at 100% and the menu shows "XDR Brightness ·
 off on battery" until you plug in. To allow it on battery:
@@ -324,7 +330,7 @@ Switching Night Shift by hand (from the menu or Control Center) holds until
 the schedule's next on or off time. Turning the schedule on turns off macOS's
 own Night Shift schedule, so the two never fight. Set times need no location.
 
-Sunset and sunrise come from the Mac's location. Panes saves the place it
+Sunset and sunrise come from the Mac's location. Major Pane saves the place it
 finds and asks Location Services again only when it has no saved place, the
 saved one is more than 30 days old, your time zone changes, or you open
 Schedule…. If Location is denied, the saved place keeps working; with no
@@ -333,19 +339,19 @@ saved place, the main city of your time zone is used.
 ### Night Shift on a monitor macOS thinks is a TV
 
 macOS turns Night Shift off on any display it thinks is a **television**, and
-it thinks that about plenty of ordinary monitors plugged in over HDMI. Panes
+it thinks that about plenty of ordinary monitors plugged in over HDMI. Major Pane
 spots that, asks for your password **once**, and writes a small override
 telling macOS the display is a monitor. Unplug and replug the display (or
-reboot) and Night Shift works on it from then on. Panes does not need to be
+reboot) and Night Shift works on it from then on. Major Pane does not need to be
 running for the fix to hold.
 
 ## The icon
 
 **Preferences… ▸ Menu Bar Icon** picks what sits in the menu bar, from a row of tiles that each show the icon as it would look there:
 
-- **Screen Grid** (the default): the windows on your display, as tiles.
-- **Major Pane**: the commander of windows, his pane lit where the front
-  window sits.
+- **Major Pane** (the default): the commander of windows, his pane lit where
+  the front window sits (see [Major Pane](#major-pane-the-mascot)).
+- **Screen Grid**: the windows on your display, as tiles.
 - **Armonitor**: the monitor lizard on his monitor, showing the main
   display's brightness and Night Shift.
 - **Arc, Gauge**: plain meters of the main display's brightness, in the
@@ -358,41 +364,40 @@ sits on, with a faint 4×4 grid. Every window on that display is drawn on it as
 a small tile at its true scaled position and size, whether or not it fits the
 grid, back to front with outlines so overlaps read; the frontmost window is
 amber, the others soft blues, greens and lilacs. It greys out while
-Accessibility is not granted. In Panes's turn in the Menumon minute cue
+Accessibility is not granted. In Major Pane's turn in the Menumon minute cue
 (StatusItemKit's `MinuteCue`), twice a minute, the windows on the display
 bunch up in the middle and slide out into their tiles, the front one glowing
 as it lands. Not under Reduce Motion, and not on an empty display.
 
 The window list comes from `CGWindowListCopyWindowInfo` (bounds only, which
 needs neither Accessibility nor Screen Recording). The icon redraws when an
-app activates, the Space or the displays change, after Panes moves a window,
+app activates, the Space or the displays change, after Major Pane moves a window,
 and on a 1.5 s poll that redraws only when the bounds list has changed.
 
-Whichever icon is chosen does Panes's turn in the minute cue: the grid's
+Whichever icon is chosen does Major Pane's turn in the minute cue: the grid's
 tiles slide, Major Pane salutes, Armonitor runs a lap of his monitor. None of
 them moves under Reduce Motion.
 
 ## Armonitor
 
-Panes's mascot is **Armonitor**, the monitor lizard Monitor Lizard brought
-with it: a spotted yellow lizard wrapped round a little monitor. He is the app
-icon (drawn large on the dark tile every Menumon app shares) and one of the
-menu-bar icons. As the icon, the screen fills with blue as the main display
+**Armonitor**, the monitor lizard Monitor Lizard brought with it (and the
+app's mascot from 1.0.0 until 1.16.0), is a spotted yellow lizard wrapped
+round a little monitor, and one of the menu-bar icons. As the icon, the screen fills with blue as the main display
 gets brighter and turns amber while Night Shift is on, and he flicks his
 tongue when a slider or key change lands on the monitor.
 
-In Panes's turn in the minute cue he runs a lap of his monitor (3 s). He also
-runs a lap of the whole screen (about 3.4 s) when Panes starts, when a display
+In Major Pane's turn in the minute cue he runs a lap of his monitor (3 s). He also
+runs a lap of the whole screen (about 3.4 s) when Major Pane starts, when a display
 it has not seen before is connected, and when Night Shift turns on or off
 (from the menu, Control Center or its schedule); sliders never trigger it.
 The lap plays in a click-through overlay, so nothing under it stops working.
 Both laps happen only while Armonitor is the chosen icon, and never under
 Reduce Motion.
 
-## Major Pane
+## Major Pane, the mascot
 
-**Major Pane**, Panes's mascot before 1.0.0 and now one of its icons, is a
-commander of windows: blond flat-top, square jaw, dark shades, chest out,
+**Major Pane** gives the app its name, its icon and its default menu-bar
+icon. He is a commander of windows: blond flat-top, square jaw, dark shades, chest out,
 holding his pane in front of him like a riot shield, a fist round each edge;
 the pane is the size of the Screen Grid icon and ruled into a faint 4×4 grid.
 He is pixel art, hand-placed on a 29×22 grid with eighteen colours, drawn in
@@ -402,8 +407,8 @@ half, four for a quarter, all sixteen when it is maximized, none when it
 floats free, when there is no window, or when that window is on another
 display.
 
-He stands at attention (a slow breath, a glint on the shades) and, in Panes's
-turn in the Menumon minute cue, snaps a salute. When Panes moves a window he
+He stands at attention (a slow breath, a glint on the shades) and, in Major Pane's
+turn in the Menumon minute cue, snaps a salute. When Major Pane moves a window he
 barks the order and the pane relights to its new tile. Without Accessibility
 he stands at ease, pane lowered, greyed out. Under Reduce Motion he holds
 still.
@@ -483,7 +488,7 @@ still.
 ./install.sh
 ```
 
-Builds `Panes.app`, symlinks it into `~/Applications`, and launches it. Grant
+Builds `Major Pane.app`, symlinks it into `~/Applications`, and launches it. Grant
 **Accessibility** when prompted. On a Mac that parity
 keeps in sync, it hands the install to parity instead (`PARITY=off
 ./install.sh` builds locally).
@@ -500,12 +505,12 @@ build script uses it whenever it exists:
 ```
 
 **If the shortcuts stop working after a rebuild**, the grant went stale:
-re-approve Panes in System Settings ▸ Privacy & Security ▸ Accessibility. If it
+re-approve Major Pane in System Settings ▸ Privacy & Security ▸ Accessibility. If it
 is already on but inert, clear the stale entry and re-grant:
 
 ```sh
 tccutil reset Accessibility com.nicholaspsmith.Panes
-open ~/Applications/Panes.app
+open ~/Applications/"Major Pane.app"
 ```
 
 ### Start at Login (optional)
@@ -513,28 +518,38 @@ open ~/Applications/Panes.app
 Toggle it in **Preferences… ▸ Start at Login**, or from the shell:
 
 ```sh
-"$HOME/Applications/Panes.app/Contents/MacOS/Panes" --login on       # or: off, status
+"$HOME/Applications/Major Pane.app/Contents/MacOS/MajorPane" --login on       # or: off, status
 ```
+
+### Coming from Panes
+
+Major Pane is Panes renamed (1.16.0): the same bundle identifier
+(`com.nicholaspsmith.Panes`), so your settings, shortcuts, Accessibility grant
+and Start at Login carry over. Only the app's name changes, to
+`Major Pane.app`, and the repository, to `major-pane-menubar`. A saved menu-bar
+icon is kept; with none saved, the icon is now Major Pane rather than the
+Screen Grid. If an old `Panes.app` is still in `~/Applications`, quit it and
+delete it.
 
 ### Coming from Monitor Lizard
 
-Nothing to do by hand. Every time Panes starts it checks for Monitor Lizard;
-if it is running, Panes asks it to quit (forcing it after a few seconds) and,
+Nothing to do by hand. Every time Major Pane starts it checks for Monitor Lizard;
+if it is running, Major Pane asks it to quit (forcing it after a few seconds) and,
 if it is installed, turns off its Start at Login, so there is only ever one
 icon and one app driving the displays. Monitor Lizard clears its own Dim and
 XDR as it quits.
 
-Once, after that, Panes copies Monitor Lizard's settings into its own:
+Once, after that, Major Pane copies Monitor Lizard's settings into its own:
 Brightness Keys, XDR's off-on-battery choice, the Night Shift schedule, its
-warmth and saved place, and the meter colour. A setting Panes already has is
+warmth and saved place, and the meter colour. A setting Major Pane already has is
 never overwritten. A meter icon (Arc or Gauge; Pie and Wedge become Arc) carries over as
-Panes's icon if you had not picked one; Armonitor does not, so the Screen
-Grid stays the default (pick Armonitor in **Preferences… ▸ Menu Bar Icon** to keep him in the bar).
+the icon if you had not picked one; Armonitor does not, so the default
+stays (pick Armonitor in **Preferences… ▸ Menu Bar Icon** to keep him in the bar).
 Monitor Lizard's own settings are left where they are.
 
 ### Coming from Rectangle
 
-Quit Rectangle (and remove it from Login Items) before relying on Panes: both
+Quit Rectangle (and remove it from Login Items) before relying on Major Pane: both
 would take the same keys and both would snap at the edges. Clear any window
 shortcuts set in System Settings ▸ Keyboard ▸ Keyboard Shortcuts ▸ App
 Shortcuts too, and turn off macOS's own edge tiling in Desktop & Dock (the
@@ -566,10 +581,11 @@ The displays log under the categories `ddc`, `modes`, `nightshift`, `tvrole`,
 Every Menumon app's pictures are rendered from its own drawing code by the
 [Menumon site](https://github.com/nicholaspsmith/widgets.nicksmith.software)'s
 `art/glyphs`, which compiles `PanesGlyph` with the PanesCore types it needs.
-`scripts/make-icon.sh` runs its `app-icons.sh` for Panes alone (needs that repo
-and StatusItemKit checked out beside this one), drawing Armonitor on the tile;
-its `render-glyphs.sh` draws `docs/menubar-icon.png` (the Screen Grid's
-states) and `docs/animation.png` along with every other app's pictures.
+`scripts/make-icon.sh` runs its `app-icons.sh` for this app alone (needs that
+repo and StatusItemKit checked out beside this one), drawing Major Pane on the
+tile; its `render-glyphs.sh` draws `docs/menubar-icon.png` (Major Pane's
+states, then the Screen Grid) and `docs/animation.png` along with every other
+app's pictures.
 
 ## Releasing
 
@@ -613,7 +629,7 @@ common **Icon** picker, and cooperative hiding so no icon strands another.
 | [KeyLight](https://github.com/nicholaspsmith/keylight-menubar) | Ctrl+brightness keys remapped to keyboard backlight |
 | [Homestead](https://github.com/nicholaspsmith/home-assistant-menubar) | Home Assistant dashboards and device controls in the menu |
 | [SoundChain](https://github.com/nicholaspsmith/soundchain-menubar) | One chain of Audio Unit effects over all system audio |
-| **Panes** | Window shortcuts, a layout grid and edge snapping; external-monitor brightness, contrast and resolution, the brightness keys, Night Shift, and the built-in screen from dimmer than macOS allows to XDR (replaces Monitor Lizard) |
+| **Major Pane** | Window shortcuts, a layout grid and edge snapping; external-monitor brightness, contrast and resolution, the brightness keys, Night Shift, and the built-in screen from dimmer than macOS allows to XDR (replaces Monitor Lizard) |
 | [MacRecorder](https://github.com/nicholaspsmith/MacRecorder) | Screen recording with system audio |
 | [Barn](https://github.com/nicholaspsmith/menubar-barn) | macOS 26 and earlier only: hides a block of status icons by width (on macOS 27, use System Settings ▸ Menu Bar) |
 
@@ -639,9 +655,9 @@ the copyright notice and license stay on these files and any modified
 versions of them are made available under the same license.
 
 The Major Pane artwork (everything under `art/`, the generated
-`Sources/PanesGlyph/MajorPaneFrames.swift`, and `docs/animation.png`, the one
-picture in `docs/` that shows him) is [CC BY-NC 4.0](art/LICENSE): see
-[NOTICE](NOTICE). It may not be used commercially. The app icon
-(`Resources/bundle/AppIcon.icns`), `docs/mascot.png` and
-`docs/menubar-icon.png` show Armonitor and the Screen Grid, drawn by
-MPL-licensed code, and fall under the Mozilla Public License 2.0 with the rest.
+`Sources/PanesGlyph/MajorPaneFrames.swift`, the app icon
+`Resources/bundle/AppIcon.icns`, and the pictures in `docs/` that show him:
+`mascot.png`, `menubar-icon.png` and `animation.png`) is
+[CC BY-NC 4.0](art/LICENSE): see [NOTICE](NOTICE). It may not be used
+commercially. The screenshots in `docs/` fall under the Mozilla Public
+License 2.0 with the rest.

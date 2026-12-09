@@ -430,7 +430,7 @@ final class App: NSObject, NSApplicationDelegate {
         // The foot every Menumon app shares: Preferences… (the window that
         // holds every setting, as in Mac Daddy), then Quit Panes.
         menu.addItem(.separator())
-        PreferencesMenu.addFooter(to: menu, appName: "Panes") { [weak self] in self?.openPreferences() }
+        PreferencesMenu.addFooter(to: menu, appName: "Major Pane") { [weak self] in self?.openPreferences() }
         // Every item but Quit and the "…" ones keeps the menu open.
         KeepOpenMenu.apply(to: menu.items)
     }

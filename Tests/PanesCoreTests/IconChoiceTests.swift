@@ -8,7 +8,8 @@ import XCTest
 @testable import PanesCore
 
 final class IconChoiceTests: XCTestCase {
-    func testNilIsGrid() { XCTAssertEqual(IconChoice(stored: nil, knownMeters: ["arc"]), .grid) }
+    func testNilIsMajorPane() { XCTAssertEqual(IconChoice(stored: nil, knownMeters: ["arc"]), .majorPane) }
+    func testSavedGridKept() { XCTAssertEqual(IconChoice(stored: "grid", knownMeters: []), .grid) }
     func testRoundTrip() { for c in [IconChoice.grid, .majorPane, .armonitor, .meter("arc")] {
         XCTAssertEqual(IconChoice(stored: c.stored, knownMeters: ["arc"]), c) } }
     func testOldMajorPaneKept() { XCTAssertEqual(IconChoice(stored: "major-pane", knownMeters: []), .majorPane) }
@@ -18,6 +19,6 @@ final class IconChoiceTests: XCTestCase {
         }
     }
     func testOfferedMeters() { XCTAssertEqual(IconChoice.meters, ["arc", "gauge"]) }
-    func testUnknownFallsBackToGrid() {
-        for s in ["", "meter:", "meter:nope", "lizard", "GRID"] { XCTAssertEqual(IconChoice(stored: s, knownMeters: ["arc"]), .grid) } }
+    func testUnknownFallsBackToMajorPane() {
+        for s in ["", "meter:", "meter:nope", "lizard", "GRID"] { XCTAssertEqual(IconChoice(stored: s, knownMeters: ["arc"]), .majorPane) } }
 }

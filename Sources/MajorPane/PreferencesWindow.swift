@@ -51,7 +51,7 @@ final class PreferencesModel: ObservableObject {
         var edgeSnapping = true
         var holdGrid = true
         var brightnessKeys = true
-        var icon = IconChoice.grid
+        var icon = IconChoice.majorPane
         var colorHex = ""
         /// Each icon as it would look in the menu bar now.
         var previews: [IconChoice: NSImage] = [:]
@@ -92,9 +92,9 @@ final class PreferencesModel: ObservableObject {
     func setIcon(_ choice: IconChoice) { hooks.setIcon(choice); refresh() }
     func setColor(_ color: NSColor) { hooks.setColor(color); refresh() }
 
-    /// The icons in the order the old Icon submenu listed them.
+    /// The icons, the default (Major Pane) first.
     static let icons: [(title: String, choice: IconChoice)] =
-        [("Screen Grid", .grid), ("Major Pane", .majorPane), ("Armonitor", .armonitor)]
+        [("Major Pane", .majorPane), ("Screen Grid", .grid), ("Armonitor", .armonitor)]
         + IconChoice.meters.compactMap(MeterStyle.init(rawValue:)).map { ($0.title, IconChoice.meter($0.rawValue)) }
 
     var isMeter: Bool { if case .meter = current.icon { return true } else { return false } }
@@ -252,7 +252,7 @@ struct ShortcutsPreferencesView: View {
             }
             Divider()
             HStack(alignment: .top) {
-                Text("Panes takes these keys before any app sees them, but only when there is a window to act on; "
+                Text("Major Pane takes these keys before any app sees them, but only when there is a window to act on; "
                      + "otherwise they pass through. Press Esc while recording to cancel.")
                     .font(.caption)
                     .foregroundColor(.secondary)
@@ -294,7 +294,7 @@ extension PreferencesModel {
     /// The window, from StatusItemKit's `PreferencesPane`: re-read the values
     /// each time it is shown, stop recording a shortcut when it closes.
     func makePane() -> PreferencesPane {
-        let pane = PreferencesPane(appName: "Panes") { [self] in PreferencesView(model: self) }
+        let pane = PreferencesPane(appName: "Major Pane") { [self] in PreferencesView(model: self) }
         pane.onShow = { [weak self] in self?.refresh() }
         pane.onClose = { [weak self] in self?.recorder.cancel() }
         return pane

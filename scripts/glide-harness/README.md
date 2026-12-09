@@ -1,12 +1,12 @@
 # Glide harness
 
-Tools for measuring what a Panes glide looks like **on screen**, frame by
+Tools for measuring what a Major Pane glide looks like **on screen**, frame by
 frame, as numbers (never images). From issue #19; used for #19 and #21.
 
 | File | What it is |
 |---|---|
 | `TileTest.swift` | A solid magenta window (`com.nicholassmith.tiletest`) with a Window menu, so Move & Resize works. Verbatim from #19. |
-| `edges.swift` | The edge recorder from #19, verbatim. Replays a glide variant on TileTest, or presses ⌘⌥+key and records what the real Panes does. |
+| `edges.swift` | The edge recorder from #19, verbatim. Replays a glide variant on TileTest, or presses ⌘⌥+key and records what the real Major Pane does. |
 | `appglide.swift` | The same recorder for **any** app's window, plus the window's AX frame timeline. |
 | `refresh.swift` | Holds the main display at another refresh rate (e.g. 60 Hz on a 120 Hz ProMotion panel) until it exits. |
 | `fpsprobe.swift` | Checks how many distinct frames a second the capture can see, using a bar that moves on every display-link tick in a still window. |
@@ -30,12 +30,12 @@ That gives `build/glide-harness/TileTest.app`, `edges`, `appglide`,
 - **Accessibility** for the same terminal: both tools set the test window's
   frame and post ⌘⌥ key events.
 
-## Only one Panes at a time
+## Only one Major Pane at a time
 
-Every build of Panes claims the same ⌘⌥ keys. Quit the running one first
-(`osascript -e 'quit app "Panes"'`), then open the build you want to measure.
-An old build can be launched straight from its bundle (`open path/to/Panes.app`)
-without touching `~/Applications/Panes.app` (parity owns that link).
+Every build of Major Pane claims the same ⌘⌥ keys. Quit the running one first
+(`osascript -e 'quit app "Major Pane"'`), then open the build you want to measure.
+An old build can be launched straight from its bundle (`open path/to/Major Pane.app`)
+without touching `~/Applications/Major Pane.app` (parity owns that link).
 
 ## edges (TileTest only)
 
@@ -53,7 +53,7 @@ overlap.
   combined with `+` (for example `long+inout+dl`). Add `+trace` for every
   captured frame.
 - `key:<keycode>` sets A, waits 0.6 s, then presses ⌘⌥+key four times, 0.9 s
-  apart, and reports what Panes did. Keycodes: 8 = C, 46 = M, 51 = ⌫.
+  apart, and reports what Major Pane did. Keycodes: 8 = C, 46 = M, 51 = ⌫.
   Example, ⌥⌘C from the box on a 1496×967 pt display:
   `edges key:8 248 184 1000 626 248 28 1000 939`.
 
@@ -91,9 +91,9 @@ build/glide-harness/appglide <bundle-id | pid:N> <keys> [options]
   press 1 then no longer starts from idle.
 
 It first brings the app forward (AX `AXFrontmost`), times N position+size sets
-(the same pair of calls whose time Panes keeps as `setCost`), sets the start
+(the same pair of calls whose time Major Pane keeps as `setCost`), sets the start
 frame and waits. **Before every press it checks that the window is still the
-focused window of the frontmost app and stops otherwise**, so Panes can never
+focused window of the frontmost app and stops otherwise**, so Major Pane can never
 be sent to someone else's window.
 
 Per press it prints two timelines, each with first and last change (ms after
@@ -103,7 +103,7 @@ over all four edges:
 - **AX**: the window's position and size, read in one round trip
   (`AXUIElementCopyMultipleAttributeValues`) as fast as the app answers. This
   is when the app *applied* each step, not when it reached the screen. A
-  sample can fall between Panes's position set and its size set. That
+  sample can fall between Major Pane's position set and its size set. That
   half-applied frame is real (the app held it), and it shows up as backward
   moves of the bottom/right edge. "slowest" is the longest single read, which
   shows when the app's main thread was busy.
@@ -149,10 +149,10 @@ nothing else magenta on that row.
 ## Limits
 
 - On a 1496×967 pt built-in 120 Hz panel, the capture saw at most about 60
-  distinct frames a second of a *resizing* window. So did Panes's 120 Hz
+  distinct frames a second of a *resizing* window. So did Major Pane's 120 Hz
   steps. Whether the compositor or ScreenCaptureKit drops the rest can't be
   told from here.
 - The capture sees only magenta. Title bars and toolbars are invisible to it,
   so a real app's top edge is its content's top.
-- AX sampling competes with Panes for the app's main thread. Compare a
+- AX sampling competes with Major Pane for the app's main thread. Compare a
   `--no-ax` run before trusting the screen numbers of a sampled run.
