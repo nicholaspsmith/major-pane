@@ -79,7 +79,7 @@ final class MajorPaneArtTests: XCTestCase {
         refused(Data("nope".utf8), "not JSON")
     }
 
-    /// …/major-pane-menubar/Tests/PanesGlyphTests/X.swift → …/major-pane-menubar
+    /// …/major-pane/Tests/PanesGlyphTests/X.swift → …/major-pane
     static let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 
     func testCompiledFramesMatchTheirSourceJSON() throws {

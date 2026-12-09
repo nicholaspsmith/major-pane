@@ -8,6 +8,10 @@ without one is refused (`[no release]` in the tip commit is the only exception).
 Versions follow [Semantic Versioning](https://semver.org/). The full rule:
 [StatusItemKit — Releases](https://github.com/nicholaspsmith/StatusItemKit#releases-every-push-is-one).
 
+## [1.16.1] - 2026-12-09
+
+- The repository is now `major-pane` (github.com/nicholaspsmith/major-pane), plain Major Pane without the `-menubar` suffix. The old `panes-menubar` and `major-pane-menubar` addresses redirect there.
+
 ## [1.16.0] - 2026-12-09
 
 - Panes is now **Major Pane**: "Managing windows on a mac is a pane!" The app is `Major Pane.app`, its menu says Quit Major Pane and its window Major Pane Preferences, and the repository is `major-pane-menubar`. It keeps the same bundle identifier, so settings, shortcuts, the Accessibility grant and Start at Login carry over.
