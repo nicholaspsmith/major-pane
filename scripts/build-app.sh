@@ -5,7 +5,7 @@
 #
 # Copyright (c) 2026 Nicholas Smith
 
-# Build Panes.app via the shared StatusItemKit bundler.
+# Build Major Pane.app via the shared StatusItemKit bundler.
 #
 # make-app.sh stamps the version from the nearest vX.Y.Z tag and refuses to
 # build without one. Releases are tagged by the workflow only after they reach
@@ -15,12 +15,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# The app was Panes.app until 1.16.0. A checkout that built it then still has
+# that bundle in build/, and anything that looks there for a .app (parity's
+# clone keeps build/) must not find it and ship it as this commit.
+rm -rf build/Panes.app
+
 if git describe --tags --match 'v[0-9]*.[0-9]*.[0-9]*' >/dev/null 2>&1; then
-    exec ../StatusItemKit/scripts/make-app.sh Panes "Panes"
+    exec ../StatusItemKit/scripts/make-app.sh MajorPane "Major Pane"
 fi
 
-PRODUCT=Panes
-APP=build/Panes.app
+PRODUCT=MajorPane
+APP="build/Major Pane.app"
 
 echo "==> swift build -c release"
 swift build -c release

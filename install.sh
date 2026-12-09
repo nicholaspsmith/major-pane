@@ -5,7 +5,7 @@
 #
 # Copyright (c) 2026 Nicholas Smith
 
-# Build Panes.app and symlink it into ~/Applications (rebuilds propagate;
+# Build Major Pane.app and symlink it into ~/Applications (rebuilds propagate;
 # SMAppService accepts a symlink there for Start-at-Login).
 set -euo pipefail
 
@@ -20,7 +20,7 @@ else
 fi
 
 SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
-APP_NAME="Panes.app"
+APP_NAME="Major Pane.app"
 
 # Parity hand-off: where parity syncs this app it owns ~/Applications, and a
 # build here would be a second copy LaunchServices can launch instead
@@ -43,12 +43,12 @@ echo "Linked $HOME/Applications/$APP_NAME -> $SRC_DIR/build/$APP_NAME"
 # Ask to turn on Start at Login. SMAppService can only register the calling
 # process's own bundle, so this runs the installed binary's headless --login.
 APP="$HOME/Applications/$APP_NAME"
-BIN="$APP/Contents/MacOS/Panes"
-PROC="${APP##*/}/Contents/MacOS/Panes"   # matches the symlink-resolved path too
+BIN="$APP/Contents/MacOS/MajorPane"
+PROC="${APP##*/}/Contents/MacOS/MajorPane"   # matches the symlink-resolved path too
 if [ "$("$BIN" --login status 2>/dev/null)" = "on" ]; then
     echo "Start at Login: already on"
 elif [ -t 0 ]; then
-    read -r -p "Start Panes at login? [Y/n] " answer
+    read -r -p "Start Major Pane at login? [Y/n] " answer
     case "$answer" in
         [nN]*) echo "Start at Login: left off (turn it on from the menu)" ;;
         *) if "$BIN" --login on >/dev/null; then
@@ -74,14 +74,14 @@ fi
 
 cat <<'EOF'
 
-Panes is now running in the menu bar.
+Major Pane is now running in the menu bar.
 
 First-run setup
   1. Grant Accessibility when prompted (System Settings ▸ Privacy & Security ▸
-     Accessibility). Panes needs it to move windows and to take its shortcuts
+     Accessibility). Major Pane needs it to move windows and to take its shortcuts
      before the front app sees them. Until granted, the menu shows
-     "⚠ Grant Accessibility…"; Panes starts working the moment you allow it.
-  2. Optional: Settings ▸ Start at Login.
+     "⚠ Grant Accessibility…"; Major Pane starts working the moment you allow it.
+  2. Optional: Preferences… ▸ Start at Login.
 
 Try it: ⌥⌘← / ⌥⌘→ for halves, ⌥⌘M to maximize, ⌥⌘⌫ to undo the last move;
 drag a window's title bar to a display edge; or pick cells in the grid at the

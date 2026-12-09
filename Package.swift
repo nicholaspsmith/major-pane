@@ -8,10 +8,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "Panes",
+    name: "MajorPane",
     platforms: [.macOS(.v14)],
     products: [
-        .executable(name: "Panes", targets: ["Panes"]),
+        .executable(name: "MajorPane", targets: ["MajorPane"]),
         .library(name: "PanesCore", targets: ["PanesCore"]),
         .library(name: "DisplayCore", targets: ["DisplayCore"]),
         // The Major Pane review page: `swift run major-pane-render preview OUT.html [--frames FILE]`.
@@ -31,8 +31,9 @@ let package = Package(
         // README images and the app icon: scripts/make-icon.sh.
         .target(name: "PanesGlyph", dependencies: ["PanesCore"]),
         .executableTarget(name: "MajorPaneRender", dependencies: ["PanesGlyph"]),
+        // The app, Major Pane (Panes until 1.16.0).
         .executableTarget(
-            name: "Panes",
+            name: "MajorPane",
             dependencies: [
                 "PanesCore",
                 "PanesGlyph",

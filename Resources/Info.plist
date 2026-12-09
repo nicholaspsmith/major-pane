@@ -3,13 +3,15 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleExecutable</key>
-	<string>Panes</string>
+	<string>MajorPane</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.nicholaspsmith.Panes</string>
+	<key>CFBundleDisplayName</key>
+	<string>Major Pane</string>
 	<key>CFBundleName</key>
-	<string>Panes</string>
+	<string>Major Pane</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -19,8 +21,8 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSLocationUsageDescription</key>
-	<string>Panes uses your location to work out sunset and sunrise for the Night Shift schedule.</string>
+	<string>Major Pane uses your location to work out sunset and sunrise for the Night Shift schedule.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Panes uses your location to work out sunset and sunrise for the Night Shift schedule.</string>
+	<string>Major Pane uses your location to work out sunset and sunrise for the Night Shift schedule.</string>
 </dict>
 </plist>

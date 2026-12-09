@@ -8,6 +8,11 @@ without one is refused (`[no release]` in the tip commit is the only exception).
 Versions follow [Semantic Versioning](https://semver.org/). The full rule:
 [StatusItemKit — Releases](https://github.com/nicholaspsmith/StatusItemKit#releases-every-push-is-one).
 
+## [1.16.0] - 2026-12-09
+
+- Panes is now **Major Pane**: "Managing windows on a mac is a pane!" The app is `Major Pane.app`, its menu says Quit Major Pane and its window Major Pane Preferences, and the repository is `major-pane-menubar`. It keeps the same bundle identifier, so settings, shortcuts, the Accessibility grant and Start at Login carry over.
+- Major Pane is the app icon again, and the default menu-bar icon in place of the Screen Grid. A saved choice (Screen Grid, Armonitor or a meter) is kept, and Major Pane now comes first in Preferences… ▸ Menu Bar Icon.
+
 ## [1.15.2] - 2026-12-08
 
 - Fixed a crash when the hold grid closed. Panes made a new font for every cell number each time it drew the grid, and macOS could free the previous one on a background thread while the next was being laid out, which aborted the app. The two label fonts are now made once and kept.
